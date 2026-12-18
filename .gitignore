@@ -1,0 +1,17 @@
+# Sensitive local config (Gemini API key) & local H2 database
+/data/
+
+# Portable JDK & Maven tools
+/tools/
+
+# Maven build outputs
+/backend-spring/target/
+/target/
+
+# Logs & OS / IDE files
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

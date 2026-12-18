@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HDon>
+  <DLHDon Id="ID2">
+    <TTChung>
+      <PBan>2.0.1</PBan>
+      <THDon>HÓA ĐƠN GIÁ TRỊ GIA TĂNG (TIỀN ĐIỆN)</THDon>
+      <KHMSHDon>1</KHMSHDon>
+      <KHHDon>1C26TEV</KHHDon>
+      <SHDon>EVN-2612-7741</SHDon>
+      <NLap>2026-12-18</NLap>
+      <DVTTe>VND</DVTTe>
+      <HTTToan>CK</HTTToan>
+    </TTChung>
+    <NDHDon>
+      <NBan>
+        <Ten>Tổng Công ty Điện lực TP Hà Nội (EVN HANOI)</Ten>
+        <MST>0100101114</MST>
+        <DChi>69 Đinh Tiên Hoàng, Hoàn Kiếm, Hà Nội</DChi>
+      </NBan>
+      <NMua>
+        <Ten>Công ty TNHH Thương mại &amp; Công nghệ Minh Tâm</Ten>
+        <MST>0108923456</MST>
+        <DChi>Tầng 12, Tòa nhà Keangnam, Phạm Hùng, Hà Nội</DChi>
+      </NMua>
+      <DSHHDVu>
+        <HHDVu>
+          <STT>1</STT>
+          <THHDVu>Tiền điện văn phòng tầng 12 kỳ tháng 12/2026</THHDVu>
+          <DVTinh>kWh</DVTinh>
+          <SLuong>1600</SLuong>
+          <DGia>3000</DGia>
+          <ThTien>4800000</ThTien>
+          <TSuat>10%</TSuat>
+        </HHDVu>
+      </DSHHDVu>
+      <TToan>
+        <TgTCThue>4800000</TgTCThue>
+        <TgTThue>480000</TgTThue>
+        <TgTTTBSo>5280000</TgTTTBSo>
+      </TToan>
+    </NDHDon>
+  </DLHDon>
+</HDon>

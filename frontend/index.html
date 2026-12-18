@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeToanAI — Multi-Agent Accounting Suite (TT200 · Gemini API)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo">KA</div>
+        <div>
+          <div class="brand-title">KeToanAI</div>
+          <div class="brand-sub">FinAgent Suite · TT200</div>
+        </div>
+      </div>
+
+      <div class="company-card">
+        <div class="company-name" id="sidebarCompanyName">Công ty TNHH TM &amp; CN Minh Tâm</div>
+        <div class="company-meta">
+          <span id="sidebarPeriod">Kỳ 2026-12</span> · <span>MST 0108923456</span>
+        </div>
+        <button class="gemini-pill" id="geminiStatusPill" title="Mở Cài đặt Gemini API">
+          <span class="dot"></span>
+          <span id="geminiStatusText">Demo Fallback</span>
+        </button>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span><span>Tổng quan CFO</span>
+        </button>
+        <button class="nav-item" data-view="proposals">
+          <span class="nav-icon">✅</span><span>Hàng chờ AI duyệt</span>
+          <span class="nav-badge badge-amber" id="badgeProposals">0</span>
+        </button>
+        <button class="nav-item" data-view="invoices">
+          <span class="nav-icon">🧾</span><span>Hóa đơn &amp; Số hóa</span>
+          <span class="nav-tag">AVA</span>
+        </button>
+        <button class="nav-item" data-view="ledger">
+          <span class="nav-icon">📒</span><span>Sổ Cái &amp; Quy tắc</span>
+          <span class="nav-tag">Intuit</span>
+        </button>
+        <button class="nav-item" data-view="bank">
+          <span class="nav-icon">🏦</span><span>Đối chiếu Ngân hàng</span>
+          <span class="nav-badge badge-blue" id="badgeBank">0</span>
+        </button>
+        <button class="nav-item" data-view="audit">
+          <span class="nav-icon">🛡️</span><span>Kiểm toán &amp; Khóa sổ</span>
+          <span class="nav-badge badge-red" id="badgeAnomalies">0</span>
+        </button>
+        <button class="nav-item" data-view="reports">
+          <span class="nav-icon">📈</span><span>Báo cáo TT200 &amp; Nợ</span>
+        </button>
+        <button class="nav-item" data-view="logs">
+          <span class="nav-icon">🕵️</span><span>Nhật ký Kiểm toán</span>
+        </button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙️</span><span>Cài đặt Gemini API</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="footer-note">Engine: <strong>Java Spring Boot + Spring AI</strong><br/>Clone <strong>MISA AVA · Intuit · Xero JAX · Sage</strong></div>
+      </div>
+    </aside>
+
+    <!-- Center Main Workspace -->
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" id="pageTitle">Tổng quan Tài chính &amp; Hệ sinh thái AI Agent</h1>
+          <p class="page-subtitle" id="pageSubtitle">Chuẩn Thông tư 200 · Kế toán kép tự động kiểm soát Nợ = Có</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="balance-chip" id="balanceStatusChip">● Sổ cái cân đối</span>
+          <button class="btn btn-secondary btn-sm" id="btnRefreshAll">↻ Làm mới</button>
+          <button class="btn btn-primary btn-sm" id="btnToggleCopilot">✨ AI Copilot</button>
+        </div>
+      </header>
+
+      <section class="workspace-content" id="workspaceContent">
+        <div class="loading-box">Đang tải dữ liệu kế toán chuẩn TT200...</div>
+      </section>
+    </main>
+
+    <!-- Right AI Copilot Panel -->
+    <aside class="copilot-panel" id="copilotPanel">
+      <div class="copilot-header">
+        <div>
+          <div class="copilot-title">✨ AVA-Core AI Copilot</div>
+          <div class="copilot-sub" id="copilotModeSub">Auto Orchestrator (5 Agents · Gemini Tools)</div>
+        </div>
+        <button class="icon-btn" id="btnClearChat" title="Xóa hội thoại">🗑️</button>
+      </div>
+
+      <div class="agent-switcher" id="agentSwitcher">
+        <button class="agent-chip active" data-agent="auto">Auto</button>
+        <button class="agent-chip" data-agent="invoice">AVA Hóa đơn</button>
+        <button class="agent-chip" data-agent="bookkeeping">Intuit Sổ cái</button>
+        <button class="agent-chip" data-agent="reconcile">JAX Sao kê</button>
+        <button class="agent-chip" data-agent="audit">Sage Kiểm toán</button>
+        <button class="agent-chip" data-agent="cfo">CFO &amp; Nợ</button>
+      </div>
+
+      <div class="prompt-chips" id="promptChips">
+        <button class="prompt-chip" data-prompt="Quét toàn bộ bất thường kế toán &amp; thuế tháng 12/2026">🔍 Quét lỗi sổ cái</button>
+        <button class="prompt-chip" data-prompt="Đối chiếu toàn bộ sao kê ngân hàng Vietcombank chưa khớp">🏦 Đối chiếu sao kê</button>
+        <button class="prompt-chip" data-prompt="Hạch toán chi tiền mặt 4.500.000đ thanh toán tiền điện văn phòng tháng 12, VAT 10%">⚡ Hạch toán tiền điện</button>
+        <button class="prompt-chip" data-prompt="Báo cáo nhanh lãi lỗ, dòng tiền và công nợ tháng 12">📊 Báo cáo CFO</button>
+        <button class="prompt-chip" data-prompt="Soạn email nhắc nợ khẩn cho khách hàng quá hạn lâu nhất">✉️ Soạn nhắc nợ</button>
+        <button class="prompt-chip" data-prompt="Lập đề xuất khấu hao TSCĐ và kết chuyển cuối kỳ 911">🔒 Khóa sổ cuối kỳ</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg msg-assistant">
+          <div class="msg-meta">AVA-Core Orchestrator · Sẵn sàng</div>
+          <div class="msg-body">
+            Xin chào! Mình là <strong>AVA-Core</strong> điều phối <strong>5 AI Agent kế toán chuyên trách</strong> (Hóa đơn MISA AVA, Hạch toán Intuit, Sao kê Xero JAX, Kiểm toán &amp; Khóa sổ Sage Copilot, Phân tích CFO).<br><br>
+            Bạn có thể <strong>chat ra lệnh hạch toán</strong>, <strong>đính kèm ảnh/XML hóa đơn</strong>, hoặc bấm các nút tác vụ nhanh phía trên. Mọi thay đổi sổ cái đều tạo <strong>Thẻ Duyệt 1-Click</strong> để bạn kiểm soát tuyệt đối!
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-attachment-preview hidden" id="chatAttachmentPreview">
+        <span id="chatAttachmentName"></span>
+        <button class="icon-btn" id="btnRemoveAttachment" title="Gỡ tệp">✕</button>
+      </div>
+
+      <form class="chat-input-bar" id="chatForm">
+        <label class="attach-btn" title="Đính kèm ảnh hóa đơn (PNG/JPG/PDF) hoặc XML TT78">
+          📎
+          <input type="file" id="chatFileInput" accept=".xml,.png,.jpg,.jpeg,.webp,.pdf" hidden />
+        </label>
+        <textarea id="chatInput" rows="2" placeholder="Nhập lệnh cho AI Agent... (VD: Hạch toán mua VPP 3tr VAT 8% tiền mặt)"></textarea>
+        <button type="submit" class="btn btn-primary send-btn" id="btnSendChat">Gửi</button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Generic Modal (Manual Journal Entry / Reminder Draft) -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Chi tiết</h3>
+        <button class="icon-btn" id="btnCloseModal">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/views.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

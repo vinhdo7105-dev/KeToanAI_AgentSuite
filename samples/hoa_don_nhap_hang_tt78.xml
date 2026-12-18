@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HDon>
+  <DLHDon Id="ID1">
+    <TTChung>
+      <PBan>2.0.1</PBan>
+      <THDon>HÓA ĐƠN GIÁ TRỊ GIA TĂNG</THDon>
+      <KHMSHDon>1</KHMSHDon>
+      <KHHDon>1C26TFP</KHHDon>
+      <SHDon>HD-000955</SHDon>
+      <NLap>2026-12-18</NLap>
+      <DVTTe>VND</DVTTe>
+      <HTTToan>CK</HTTToan>
+    </TTChung>
+    <NDHDon>
+      <NBan>
+        <Ten>Công ty TNHH Phân phối FPT</Ten>
+        <MST>0101248141</MST>
+        <DChi>17 Duy Tân, Cầu Giấy, Hà Nội</DChi>
+      </NBan>
+      <NMua>
+        <Ten>Công ty TNHH Thương mại &amp; Công nghệ Minh Tâm</Ten>
+        <MST>0108923456</MST>
+        <DChi>Tầng 12, Tòa nhà Keangnam, Phạm Hùng, Hà Nội</DChi>
+      </NMua>
+      <DSHHDVu>
+        <HHDVu>
+          <STT>1</STT>
+          <THHDVu>Laptop ThinkPad X1 Carbon Gen 12 (Nhập kho thương mại)</THHDVu>
+          <DVTinh>Chiếc</DVTinh>
+          <SLuong>5</SLuong>
+          <DGia>22000000</DGia>
+          <ThTien>110000000</ThTien>
+          <TSuat>8%</TSuat>
+        </HHDVu>
+        <HHDVu>
+          <STT>2</STT>
+          <THHDVu>Chuột không dây Logitech MX Master 3S</THHDVu>
+          <DVTinh>Chiếc</DVTinh>
+          <SLuong>10</SLuong>
+          <DGia>2000000</DGia>
+          <ThTien>20000000</ThTien>
+          <TSuat>8%</TSuat>
+        </HHDVu>
+      </DSHHDVu>
+      <TToan>
+        <TgTCThue>130000000</TgTCThue>
+        <TgTThue>10400000</TgTThue>
+        <TgTTTBSo>140400000</TgTTTBSo>
+      </TToan>
+    </NDHDon>
+  </DLHDon>
+</HDon>
